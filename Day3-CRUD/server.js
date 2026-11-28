@@ -2,6 +2,7 @@ const express = require('express');
 const app = express();
 const port = 3000;
 
+//middleware for acepting json data
 app.use(express.json())
 
 let users = [];
@@ -12,12 +13,31 @@ app.post('/create',(req,res)=>{
   let body = req.body
 
   users.push(body)
-
-  res.send(users);
+  res.send("User saved successfully");
 })
+
 //get - Read
   app.get("/",(req,res)=>{
-    res.send(users)
+    res.send(users);
+  })
+
+  //Update
+  app.put("/update/:id",(req,res)=>{
+    let {id} = req.params;
+
+    let updatedUser = users.map((val)=>
+      val.id === id ? {id , name: "Changed" , age:90} : val
+    )
+    users = updatedUser
+    res.send(updatedUser);
+  })
+
+  //Delete
+  app.delete("/delete/:id",(req,res)=>{
+    let {id} =  req.params;
+    let userData = users.filter((val)=>val.id !== id);
+    users = userData;
+    res.send(userData);
   })
 
   app.listen(port,()=>{
