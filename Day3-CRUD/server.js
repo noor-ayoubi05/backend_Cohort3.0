@@ -24,9 +24,10 @@ app.post('/create',(req,res)=>{
   //Update
   app.put("/update/:id",(req,res)=>{
     let {id} = req.params;
+    let {name} = req.body;
 
     let updatedUser = users.map((val)=>
-      val.id === id ? {id , name: "Changed" , age:90} : val
+      val.id === id ? {...val,name} : val
     )
     users = updatedUser
     res.send(updatedUser);
